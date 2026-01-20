@@ -1,6 +1,6 @@
-Certainly! Here's a sample GitHub README for a "Shopping Cart Fruits Website" project:
 
----
+
+
 
 # Fruits Shopping Cart Website
 
