@@ -6,12 +6,19 @@ function addToCart(name, price) {
     if (cart[name]) {
         cart[name].quantity++;
     } else {
-        cart[name] = { 
-            price: price, 
-            quantity: 1 
+        cart[name] = {
+            price: price,
+            quantity: 1
         };
     }
     updateCart();
+
+    // Animate cart summary
+    const cartSummary = document.querySelector('.cart-summary');
+    cartSummary.classList.add('cart-updated');
+    setTimeout(() => {
+        cartSummary.classList.remove('cart-updated');
+    }, 300);
 }
 
 // Function to remove items from cart
