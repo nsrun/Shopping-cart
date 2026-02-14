@@ -210,3 +210,103 @@ img {
     font-weight: bold;
     font-size: 1.2em;
 }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Apply animations */
+.container {
+    animation: fadeIn 0.8s ease-out;
+}
+
+table tr {
+    opacity: 0; /* meaningful for stagger */
+    animation: slideInUp 0.5s ease-out forwards;
+}
+
+table tr:nth-child(1) { animation-delay: 0.1s; }
+table tr:nth-child(2) { animation-delay: 0.2s; }
+table tr:nth-child(3) { animation-delay: 0.3s; }
+table tr:nth-child(4) { animation-delay: 0.4s; }
+table tr:nth-child(5) { animation-delay: 0.5s; }
+table tr:nth-child(6) { animation-delay: 0.6s; }
+
+/* Image Hover effects */
+img:hover {
+    animation: float 2s ease-in-out infinite;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.nav__title:hover {
+    transform: scale(1.1) rotate(2deg);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    cursor: default;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Interactive classes for JS */
+.cart-updated {
+    animation: pulse 0.3s ease-in-out;
+    background-color: #e8f5e9; /* Light green flash */
+    transition: background-color 0.3s;
+}
+
+/* Enhanced Form Focus */
+.contact-form__input:focus {
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.contact-form__submit {
+    transition: all 0.3s ease;
+}
+
+.contact-form__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.contact-form__submit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(102, 126, 234, 0.4);
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.95);
+}
